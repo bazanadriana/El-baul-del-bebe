@@ -33,7 +33,6 @@ export default function Footer() {
           [mask-image:radial-gradient(70%_70%_at_50%_0%,black,transparent)]
           [-webkit-mask-image:radial-gradient(70%_70%_at_50%_0%,black,transparent)]
           before:absolute before:inset-[-25%]
-          before:animate-[spin_22s_linear_infinite]
           before:bg-[conic-gradient(from_0deg,rgba(59,130,246,0.10),rgba(14,165,233,0.10),rgba(124,58,237,0.10),rgba(59,130,246,0.10))]
           before:blur-3xl before:content-['']
         "
@@ -52,9 +51,8 @@ export default function Footer() {
               aria-hidden
               className="
                 pointer-events-none absolute -inset-2 -z-10 rounded-3xl
-                bg-[conic-gradient(at_50%_50%,rgba(59,130,246,.35),rgba(14,165,233,.35),rgba(124,58,237,.35),rgba(59,130,246,.35))]
+                glow-ring
                 blur-[10px] opacity-85 group-hover:opacity-100
-                animate-[spin_14s_linear_infinite]
               "
             />
             <img

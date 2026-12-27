@@ -95,7 +95,6 @@ export default function Contacto() {
           pointer-events-none absolute inset-0 z-0
           [mask-image:radial-gradient(60%_60%_at_50%_0%,black,transparent)]
           before:absolute before:inset-[-20%]
-          before:animate-[spin_12s_linear_infinite]
           before:bg-[conic-gradient(from_0deg,rgba(59,130,246,0.12),rgba(14,165,233,0.12),rgba(16,185,129,0.10),rgba(59,130,246,0.12))]
           before:blur-3xl before:content-['']
         "
@@ -115,17 +114,7 @@ export default function Contacto() {
             centered
           />
 
-          {/* Shared conic glow behind all contact tiles */}
           <div className="relative mx-auto mt-8 max-w-3xl">
-            <div
-              aria-hidden
-              className="
-                pointer-events-none absolute -inset-[2px] -z-10 rounded-3xl
-                bg-[conic-gradient(at_50%_50%,rgba(59,130,246,.35),rgba(14,165,233,.35),rgba(16,185,129,.30),rgba(59,130,246,.35))]
-                blur-[2px] animate-[spin_10s_linear_infinite]
-              "
-            />
-
             {/* ALWAYS horizontal on all devices; tiles without a link are hidden */}
             <div className="flex items-center justify-center gap-8 sm:gap-16">
               {tiles.filter((t) => t.href).map((t) => (

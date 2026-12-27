@@ -1,73 +1,65 @@
-# 🌿 El baúl del bebé
+# El baúl del bebé
 
-**El baúl del bebé** is an online store dedicated to offering tender, sustainable, and beautifully designed products for your baby’s early years.  
-> *Tenderness can also be designed.* © 2025
+Website for El baúl del bebé, a baby clothing, toy and accessory store in Villa Morelos, Michoacán, Mexico. Families can browse the catalog, find the store and ask about a product on WhatsApp.
 
----
+**Live site:** [elbauldelbebe.netlify.app](https://elbauldelbebe.netlify.app) (in Spanish)
 
-## 🧸 Overview
+![Home page of El baúl del bebé](docs/screenshot.jpg)
 
-This project is a **Single Page Application (SPA)** built with **React**, **TypeScript**, and **Tailwind CSS**, and deployed on **Netlify**.  
-Its goal is to showcase a soft, elegant, and user-friendly catalog of baby products — combining warmth, simplicity, and thoughtful design.
+## Features
 
----
+- **Catalog:** nine product categories, each with its own photo carousel.
+- **WhatsApp inquiries:** every category has a button that opens WhatsApp with a message already written, including the product name.
+- **Store information:** address, opening hours, a photo of the storefront and Google Maps directions.
+- **Responsive layout:** works on phones, tablets and desktops.
+- **Lighter photos:** converting 32 large images to resized WebP files cut them from 126 MB to 6.8 MB.
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- ⚛️ **React 18**
-- 💨 **Tailwind CSS 3**
-- 📜 **TypeScript**
-- ⚡ **Vite** for fast bundling
-- 🚀 **Netlify** for hosting and deployment
-- 🎨 **Lucide Icons** for lightweight vector icons
+- React 18 and TypeScript
+- Tailwind CSS 4
+- Vite 6
+- Lucide and React Icons
+- Netlify for hosting
 
----
+## Run it locally
 
-## 📁 Project Structure
-
-src/
-├── assets/ # Images and logo
-├── components/
-│ ├── common/ # Reusable UI components (Badge, SectionTitle, etc.)
-│ ├── layout/ # Layout components (Navbar, Footer, Container)
-├── data/ # Product catalog data
-├── sections/ # Main sections (Hero, About, etc.)
-├── App.tsx
-├── main.tsx
-└── index.css
-
-
----
-
-## 🚀 Deployment
-
-The project is live on Netlify:  
-🔗 **[elbauldelbebe.netlify.app](https://elbauldelbebe.netlify.app)**
-
-### Local setup
+You need Node.js 20.
 
 ```bash
-# Install dependencies
-npm install
-
-# Run in development mode
+git clone https://github.com/bazanadriana/El-baul-del-bebe.git
+cd El-baul-del-bebe
+npm ci
 npm run dev
+```
 
-# Build for production
-npm run build
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Serves the built site locally |
 
-# Preview the production build
-npm run preview
+## Project structure
 
+```text
+src/
+├── assets/       Photos and logo
+├── components/   Navbar, footer, carousel and other shared pieces
+├── data/         Product catalog
+├── lib/          Helper functions
+├── sections/     Hero, catalog, features, visit and contact sections
+├── styles/       Shared button styles
+└── types/        TypeScript types
+```
 
-👩‍💻 Author
+To add or edit products, change `src/data/products.ts` and put the photos in `src/assets/catalogo/`.
 
-Adriana Bazan
-Full-stack developer passionate about web design, accessibility, and user experience.
-🌐 GitHub @bazanadriana
+## Author
 
+Adriana Bazan, [@bazanadriana](https://github.com/bazanadriana)
 
-📜 License
+## Copyright
 
-This project is licensed under the MIT License.
-You are free to use, modify, and share it with attribution.
+© 2025–2026 Adriana Bazan. All rights reserved.
+
+This repository is public so the project can be viewed as part of my portfolio. No license is granted: the code, design, logo and photos may not be copied, modified, reused or distributed without my written permission.
