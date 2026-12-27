@@ -111,7 +111,7 @@ export default function Hero() {
         className="
           pointer-events-none absolute inset-0 z-0
           [mask-image:radial-gradient(60%_60%_at_50%_0%,black,transparent)]
-          before:absolute before:inset-[-20%] before:animate-[spin_12s_linear_infinite]
+          before:absolute before:inset-[-20%]
           before:bg-[conic-gradient(from_0deg,rgba(59,130,246,0.12),rgba(14,165,233,0.12),rgba(16,185,129,0.10),rgba(59,130,246,0.12))]
           before:blur-3xl before:content-['']
         "
@@ -171,8 +171,8 @@ export default function Hero() {
             <div
               className="
                 pointer-events-none absolute -inset-[2px] -z-10 rounded-3xl
-                bg-[conic-gradient(at_50%_50%,rgba(59,130,246,.35),rgba(14,165,233,.35),rgba(16,185,129,.30),rgba(59,130,246,.35))]
-                blur-[2px] animate-[spin_10s_linear_infinite]
+                glow-ring
+                blur-[2px]
               "
             />
 
