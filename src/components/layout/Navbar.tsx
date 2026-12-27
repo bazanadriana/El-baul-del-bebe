@@ -1,6 +1,6 @@
 // src/components/layout/Navbar.tsx
 import { useEffect, useState } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Container from "./Container";
 import LogoElBaul from "../../assets/logo-elbaul.jpg";
 import { scrollToId } from "../../lib/scroll";
@@ -138,16 +138,6 @@ export default function Navbar() {
           </div>
         )}
       </Container>
-
-      {/* Sparkles accent (desktop only) */}
-      <div
-        aria-hidden
-        className="
-          absolute right-4 top-1/2 hidden md:flex items-center gap-1 text-sky-400 animate-pulse
-        "
-      >
-        <Sparkles className="h-4 w-4" />
-      </div>
     </header>
   );
 }

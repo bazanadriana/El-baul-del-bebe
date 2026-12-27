@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Container from "../components/layout/Container";
 import { pillAqua } from "../styles/cta";
-import { Star, Book, Phone, Sparkles } from "lucide-react";
+import { Star, Book, Phone } from "lucide-react";
 
 import hero1 from "../assets/hero-1.webp";
 import hero11 from "../assets/hero-11.webp";
@@ -17,19 +17,51 @@ import hero6 from "../assets/hero-6.webp";
 type Slide = { src?: string; alt: string; caption?: string; bg?: string };
 
 const slides: Slide[] = [
-  { src: hero1, alt: "Ropita de bebé", caption: "Ropa suave y sostenible" },
-  { src: hero11, alt: "Ropita de bebé", caption: "Ropa suave y sostenible" },
-  { src: hero111, alt: "Ropita de bebé", caption: "Ropa suave y sostenible" },
-  { src: hero1111, alt: "Ropita de bebé", caption: "Ropa suave y sostenible" },
+  {
+    src: hero1,
+    alt: "Conjuntos para bebé colgados en la tienda",
+    caption: "Conjuntos para bebé",
+  },
+  {
+    src: hero11,
+    alt: "Suéteres y conjuntos para niña",
+    caption: "Suéteres y conjuntos para niña",
+  },
+  {
+    src: hero111,
+    alt: "Chamarras y camisas abrigadoras",
+    caption: "Chamarras para el frío",
+  },
+  {
+    src: hero1111,
+    alt: "Sudaderas, playeras y pantalones para niño",
+    caption: "Sudaderas y playeras para niño",
+  },
   {
     src: hero5,
-    alt: "Ropa formal infantil",
+    alt: "Vestidos y trajes de fiesta",
     caption: "Vestidos y trajes para ocasiones especiales",
   },
-  { src: hero2, alt: "Accesorios y cuidado", caption: "Accesorios y mas" },
-  { src: hero6, alt: "Accesorios y cuidado", caption: "Todo para su cuidado" },
-  { src: hero3, alt: "Accesorios y cuidado", caption: "Todo para su cuidado" },
-  { src: hero4, alt: "Accesorios y cuidado", caption: "Todo para su cuidado" },
+  {
+    src: hero2,
+    alt: "Batas de baño, mamelucos y artículos para bebé",
+    caption: "Mamelucos y batas de baño",
+  },
+  {
+    src: hero6,
+    alt: "Vajilla de silicón, baberos y procesador de alimentos",
+    caption: "Todo para la hora de comer",
+  },
+  {
+    src: hero3,
+    alt: "Procesador de alimentos para bebé con vasos y recipientes",
+    caption: "Papillas hechas en casa",
+  },
+  {
+    src: hero4,
+    alt: "Monitor para bebé con cámara y pantalla",
+    caption: "Monitores para bebé",
+  },
 ];
 
 export default function Hero() {
@@ -105,7 +137,7 @@ export default function Hero() {
         bg-gradient-to-b from-white via-white to-brand-50
       "
     >
-      {/* AI glow background layers */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
@@ -125,7 +157,6 @@ export default function Hero() {
             <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-stone-900/90 px-3 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_8px_2px_rgba(59,130,246,0.6)]" />
               Hecho con amor para tu bebé
-              <Sparkles className="ml-1 h-3.5 w-3.5 text-brand-300" />
             </p>
 
             <h1 className="font-logo text-4xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-5xl">
@@ -165,7 +196,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column — Carousel with animated “AI” border */}
+          {/* Right column — Carousel with soft border */}
           <div ref={carouselRef} className="relative">
             {/* animated conic border */}
             <div

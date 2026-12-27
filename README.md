@@ -8,7 +8,7 @@ Website for El baúl del bebé, a baby clothing, toy and accessory store in Vill
 
 ## Features
 
-- **Catalog:** nine product categories, each with its own photo carousel.
+- **Catalog:** nine product categories with photo carousels, plus filters for clothing, toys and accessories.
 - **WhatsApp inquiries:** every category has a button that opens WhatsApp with a message already written, including the product name.
 - **Store information:** address, opening hours, a photo of the storefront and Google Maps directions.
 - **Responsive layout:** works on phones, tablets and desktops.

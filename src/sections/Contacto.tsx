@@ -1,5 +1,4 @@
 // src/sections/Contacto.tsx
-import { Sparkles } from "lucide-react";
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
 import { FaWhatsapp, FaFacebook, FaInstagram, FaEnvelope } from "react-icons/fa6";
@@ -19,7 +18,7 @@ const tiles: Tile[] = [
   },
   // Hidden until it has a link: add the profile URL to href to show it
   { title: "Instagram", href: undefined, kind: "instagram" },
-  { title: "Email", href: "mailto:maryang050422@outlook.com", kind: "email" },
+  { title: "Correo", href: "mailto:maryang050422@outlook.com", kind: "email" },
 ];
 
 function tileBg(kind: Tile["kind"]) {
@@ -45,7 +44,7 @@ function TileIcon({ kind }: { kind: Tile["kind"] }) {
   return <FaEnvelope className={`${iconSize} text-white`} />;
 }
 
-function TileLink({ t }: { t: Tile }) {
+function TileLink({ t, href }: { t: Tile; href: string }) {
   const base =
     "relative grid h-14 w-14 sm:h-16 sm:w-16 place-items-center rounded-2xl transition-all duration-300 shadow-lg hover:scale-110";
 
@@ -59,22 +58,17 @@ function TileLink({ t }: { t: Tile }) {
     </div>
   );
 
-  if (!t.href || t.href === "#") {
-    return (
-      <button type="button" className="group relative grid place-items-center">
-        {Inner}
-      </button>
-    );
-  }
-
   return (
     <a
-      href={t.href}
-      target={t.href.startsWith("http") ? "_blank" : undefined}
-      rel={t.href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="group relative grid place-items-center"
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      className="group relative grid place-items-center gap-2"
     >
       {Inner}
+      <span className="text-sm font-semibold text-stone-700 group-hover:text-brand-700">
+        {t.title}
+      </span>
     </a>
   );
 }
@@ -88,7 +82,7 @@ export default function Contacto() {
         bg-gradient-to-b from-white via-white to-brand-50 overflow-hidden
       "
     >
-      {/* AI glow background */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
@@ -103,12 +97,7 @@ export default function Contacto() {
       <Container>
         <div className="relative z-10">
           <SectionTitle
-            kicker={
-              <span className="inline-flex items-center gap-2">
-                Contáctanos
-                <Sparkles className="h-4 w-4 text-sky-400 animate-pulse" />
-              </span>
-            }
+            kicker="Contáctanos"
             title="¿Hablamos?"
             subtitle="Escríbenos para cotizaciones, tallas, colores o cualquier duda. ¡Estamos para ayudarte!"
             centered
@@ -117,9 +106,9 @@ export default function Contacto() {
           <div className="relative mx-auto mt-8 max-w-3xl">
             {/* ALWAYS horizontal on all devices; tiles without a link are hidden */}
             <div className="flex items-center justify-center gap-8 sm:gap-16">
-              {tiles.filter((t) => t.href).map((t) => (
-                <TileLink key={t.title} t={t} />
-              ))}
+              {tiles.map((t) =>
+                t.href ? <TileLink key={t.title} t={t} href={t.href} /> : null
+              )}
             </div>
           </div>
         </div>
