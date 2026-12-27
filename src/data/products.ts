@@ -7,8 +7,14 @@ export type Product = {
   images?: { src: string; alt?: string }[];
 };
 
-// Helper to resolve files in src/assets with Vite
-const a = (p: string) => new URL(`../assets/${p}`, import.meta.url).href;
+// All catalog photos, resolved by Vite at build time
+const photos = import.meta.glob<string>(
+  "../assets/catalogo/**/*.{webp,jpg,jpeg,png}",
+  { eager: true, query: "?url", import: "default" }
+);
+
+// Helper to get a photo's final URL from its path inside src/assets
+const a = (p: string) => photos[`../assets/${p}`];
 
 export const products: Product[] = [
   {
