@@ -163,7 +163,6 @@ export default function Catalogo() {
                         {/* WhatsApp only */}
                         {hasImages && (
                           <PhotoActions
-                            imageSrc={imgs[0].src}
                             caption={product.name}
                             whatsappNumber="524432189261"
                           />

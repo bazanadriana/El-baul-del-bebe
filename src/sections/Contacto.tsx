@@ -17,6 +17,7 @@ const tiles: Tile[] = [
     href: "https://www.facebook.com/share/1B18Aepeam/?mibextid=wwXIfr",
     kind: "facebook",
   },
+  // Hidden until it has a link: add the profile URL to href to show it
   { title: "Instagram", href: undefined, kind: "instagram" },
   { title: "Email", href: "mailto:maryang050422@outlook.com", kind: "email" },
 ];
@@ -125,9 +126,9 @@ export default function Contacto() {
               "
             />
 
-            {/* ALWAYS horizontal on all devices */}
-            <div className="grid grid-cols-4 gap-6 sm:gap-12 place-items-center">
-              {tiles.map((t) => (
+            {/* ALWAYS horizontal on all devices; tiles without a link are hidden */}
+            <div className="flex items-center justify-center gap-8 sm:gap-16">
+              {tiles.filter((t) => t.href).map((t) => (
                 <TileLink key={t.title} t={t} />
               ))}
             </div>
