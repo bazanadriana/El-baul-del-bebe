@@ -1,7 +1,13 @@
 // src/sections/Contacto.tsx
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
+import { Star } from "lucide-react";
+import { pillAqua } from "../styles/cta";
 import { FaWhatsapp, FaFacebook, FaInstagram, FaEnvelope } from "react-icons/fa6";
+
+// Opens the "write a review" window on the store's Google profile
+const GOOGLE_REVIEW_URL =
+  "https://search.google.com/local/writereview?placeid=ChIJi0HJ7jZVLIQR11gEJxJiErw";
 
 type Tile = {
   title: string;
@@ -13,7 +19,7 @@ const tiles: Tile[] = [
   { title: "WhatsApp", href: "https://wa.me/524432189261", kind: "whatsapp" },
   {
     title: "Facebook",
-    href: "https://www.facebook.com/share/1B18Aepeam/?mibextid=wwXIfr",
+    href: "https://www.facebook.com/profile.php?id=61577331974588",
     kind: "facebook",
   },
   // Hidden until it has a link: add the profile URL to href to show it
@@ -110,6 +116,19 @@ export default function Contacto() {
                 t.href ? <TileLink key={t.title} t={t} href={t.href} /> : null
               )}
             </div>
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="mb-3 text-stone-600">¿Ya nos compraste? Tu opinión sincera nos ayuda mucho.</p>
+            <a
+              className={pillAqua}
+              href={GOOGLE_REVIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Star className="mr-2 h-4 w-4" aria-hidden />
+              Déjanos tu reseña en Google
+            </a>
           </div>
         </div>
       </Container>
