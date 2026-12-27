@@ -10,6 +10,7 @@ Website for El baúl del bebé, a baby clothing, toy and accessory store in Vill
 
 - **Catalog:** nine product categories with photo carousels, plus filters for clothing, toys and accessories.
 - **WhatsApp inquiries:** every category has a button that opens WhatsApp with a message already written, including the product name.
+- **Google reviews:** a button takes customers straight to the store's review form.
 - **Store information:** address, opening hours, a photo of the storefront and Google Maps directions.
 - **Responsive layout:** works on phones, tablets and desktops.
 - **Lighter photos:** converting 32 large images to resized WebP files cut them from 126 MB to 6.8 MB.
@@ -60,6 +61,6 @@ Adriana Bazan, [@bazanadriana](https://github.com/bazanadriana)
 
 ## Copyright
 
-© 2025–2026 Adriana Bazan. All rights reserved.
+Code and design © 2025–2026 Adriana Bazan. The store's name, logo and photos belong to El baúl del bebé. All rights reserved.
 
-This repository is public so the project can be viewed as part of my portfolio. No license is granted: the code, design, logo and photos may not be copied, modified, reused or distributed without my written permission.
+This repository is public so the project can be viewed as part of my portfolio. No license is granted: the code, design, logo and photos may not be copied, modified, reused or distributed without written permission from their owner.

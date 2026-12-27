@@ -2,15 +2,13 @@
 import { useEffect, useRef, useState } from "react";
 import Container from "../components/layout/Container";
 import { pillAqua } from "../styles/cta";
-import { Star, Book, Phone } from "lucide-react";
+import { Star, Book, MessageCircle, Phone } from "lucide-react";
 
 import hero1 from "../assets/hero-1.webp";
 import hero11 from "../assets/hero-11.webp";
 import hero111 from "../assets/hero-111.webp";
 import hero1111 from "../assets/hero-1111.webp";
 import hero2 from "../assets/hero-2.webp";
-import hero3 from "../assets/hero-3.webp";
-import hero4 from "../assets/hero-4.webp";
 import hero5 from "../assets/hero-5.webp";
 import hero6 from "../assets/hero-6.webp";
 
@@ -51,16 +49,6 @@ const slides: Slide[] = [
     src: hero6,
     alt: "Vajilla de silicón, baberos y procesador de alimentos",
     caption: "Todo para la hora de comer",
-  },
-  {
-    src: hero3,
-    alt: "Procesador de alimentos para bebé con vasos y recipientes",
-    caption: "Papillas hechas en casa",
-  },
-  {
-    src: hero4,
-    alt: "Monitor para bebé con cámara y pantalla",
-    caption: "Monitores para bebé",
   },
 ];
 
@@ -191,7 +179,8 @@ export default function Hero() {
 
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-ink-900/70">
               <span className="inline-flex items-center rounded-full bg-white px-2 py-1 ring-1 ring-black/5">
-                ⭐⭐⭐⭐⭐ 4.9/5 clientes felices
+                <MessageCircle className="mr-1.5 h-4 w-4 text-emerald-700" aria-hidden />
+                Atención personal por WhatsApp
               </span>
             </div>
           </div>
@@ -236,7 +225,7 @@ export default function Hero() {
                         className="absolute inset-0 h-full w-full object-cover"
                         draggable={false}
                         loading={i === 0 ? "eager" : "lazy"}
-                        decoding="async"
+                        decoding={i === 0 ? "sync" : "async"}
                       />
                     ) : (
                       <div
