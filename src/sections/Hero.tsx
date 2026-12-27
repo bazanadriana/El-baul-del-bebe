@@ -4,15 +4,15 @@ import Container from "../components/layout/Container";
 import { pillAqua } from "../styles/cta";
 import { Star, Book, Phone, Sparkles } from "lucide-react";
 
-import hero1 from "../assets/hero-1.jpg";
-import hero11 from "../assets/hero-11.jpg";
-import hero111 from "../assets/hero-111.jpg";
-import hero1111 from "../assets/hero-1111.jpg";
-import hero2 from "../assets/hero-2.jpg";
-import hero3 from "../assets/hero-3.jpg";
-import hero4 from "../assets/hero-4.jpg";
-import hero5 from "../assets/hero-5.jpg";
-import hero6 from "../assets/hero-6.jpg";
+import hero1 from "../assets/hero-1.webp";
+import hero11 from "../assets/hero-11.webp";
+import hero111 from "../assets/hero-111.webp";
+import hero1111 from "../assets/hero-1111.webp";
+import hero2 from "../assets/hero-2.webp";
+import hero3 from "../assets/hero-3.webp";
+import hero4 from "../assets/hero-4.webp";
+import hero5 from "../assets/hero-5.webp";
+import hero6 from "../assets/hero-6.webp";
 
 type Slide = { src?: string; alt: string; caption?: string; bg?: string };
 
@@ -36,6 +36,7 @@ export default function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
 
   const scrollToIndex = (i: number) => {
     const vp = viewportRef.current;
@@ -65,19 +66,19 @@ export default function Hero() {
   }, [index, paused]);
 
   useEffect(() => {
-    const vp = viewportRef.current;
-    if (!vp) return;
+    const el = carouselRef.current;
+    if (!el) return;
     const pause = () => setPaused(true);
     const resume = () => setPaused(false);
-    vp.addEventListener("mouseenter", pause);
-    vp.addEventListener("mouseleave", resume);
-    vp.addEventListener("focusin", pause);
-    vp.addEventListener("focusout", resume);
+    el.addEventListener("mouseenter", pause);
+    el.addEventListener("mouseleave", resume);
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resume);
     return () => {
-      vp.removeEventListener("mouseenter", pause);
-      vp.removeEventListener("mouseleave", resume);
-      vp.removeEventListener("focusin", pause);
-      vp.removeEventListener("focusout", resume);
+      el.removeEventListener("mouseenter", pause);
+      el.removeEventListener("mouseleave", resume);
+      el.removeEventListener("focusin", pause);
+      el.removeEventListener("focusout", resume);
     };
   }, []);
 
@@ -165,7 +166,7 @@ export default function Hero() {
           </div>
 
           {/* Right column — Carousel with animated “AI” border */}
-          <div className="relative">
+          <div ref={carouselRef} className="relative">
             {/* animated conic border */}
             <div
               className="
@@ -223,40 +224,40 @@ export default function Hero() {
                   </figure>
                 ))}
               </div>
+            </div>
 
-              {/* Prev / Next */}
-              <button
-                aria-label="Anterior"
-                onClick={() => scrollToIndex(index - 1)}
-                className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
-              >
-                ‹
-              </button>
-              <button
-                aria-label="Siguiente"
-                onClick={() => scrollToIndex(index + 1)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
-              >
-                ›
-              </button>
+            {/* Prev / Next: outside the scrolling viewport so they stay in place */}
+            <button
+              aria-label="Anterior"
+              onClick={() => scrollToIndex(index - 1)}
+              className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
+            >
+              ‹
+            </button>
+            <button
+              aria-label="Siguiente"
+              onClick={() => scrollToIndex(index + 1)}
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand-400"
+            >
+              ›
+            </button>
 
-              {/* Dots */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center gap-2">
-                {slides.map((_, i) => (
-                  <span
-                    key={i}
-                    role="button"
-                    aria-label={`Ir a la diapositiva ${i + 1}`}
-                    onClick={() => scrollToIndex(i)}
-                    className={`pointer-events-auto h-2 w-2 rounded-full transition
-                      ${
-                        index === i
-                          ? "bg-violet-600"
-                          : "bg-white/70 ring-1 ring-black/10"
-                      }`}
-                  />
-                ))}
-              </div>
+            {/* Dots */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center gap-2">
+              {slides.map((_, i) => (
+                <span
+                  key={i}
+                  role="button"
+                  aria-label={`Ir a la diapositiva ${i + 1}`}
+                  onClick={() => scrollToIndex(i)}
+                  className={`pointer-events-auto h-2 w-2 rounded-full transition
+                    ${
+                      index === i
+                        ? "bg-violet-600"
+                        : "bg-white/70 ring-1 ring-black/10"
+                    }`}
+                />
+              ))}
             </div>
           </div>
         </div>

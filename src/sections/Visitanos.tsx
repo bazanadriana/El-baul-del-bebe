@@ -2,7 +2,7 @@
 import { Clock, MapPin, Info, Map, Earth, Sparkles } from "lucide-react";
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
-import Storefront from "../assets/fachada-elbaul.png";
+import Storefront from "../assets/fachada-elbaul.webp";
 import { pillAqua } from "../styles/cta";
 
 export default function Visitanos() {
