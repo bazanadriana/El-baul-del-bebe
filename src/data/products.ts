@@ -1,5 +1,8 @@
+export type Category = "ropa" | "juguetes" | "accesorios";
+
 export type Product = {
   id: string;
+  category: Category;
   name: string;
   description: string;
   emoji?: string;
@@ -19,6 +22,7 @@ const a = (p: string) => photos[`../assets/${p}`];
 export const products: Product[] = [
   {
     id: "algodon-organico",
+    category: "ropa",
     name: "Conjuntos de algodón orgánico",
     description:
       "Suaves, hipoalergénicos y lavables a máquina. Ideales para pieles sensibles.",
@@ -32,6 +36,7 @@ export const products: Product[] = [
 
   {
     id: "carreolas",
+    category: "accesorios",
     name: "Carreolas",
     description:
       "Ligeras, seguras y fáciles de maniobrar. Ideales para paseos diarios y viajes.",
@@ -46,6 +51,7 @@ export const products: Product[] = [
 
   {
     id: "accesorios-de-bano", 
+    category: "accesorios",
     name: "Accesorios de baño",
     description:
       "Bañeras (rígidas y plegables), cojines de soporte, orinales y asientos reductores para cada etapa.",
@@ -59,6 +65,7 @@ export const products: Product[] = [
 
   {
     id: "cunitas",
+    category: "accesorios",
     name: "Cunitas",
     description:
       "Opciones seguras y cómodas: portátiles, de madera y con acabados no tóxicos.",
@@ -73,6 +80,7 @@ export const products: Product[] = [
 
   {
     id: "peluches-y-juguetes", // sin ñ/acentos para la URL
+    category: "juguetes",
     name: "Peluches y Juguetes",
     description:
       "Peluches suaves, muñecas, bloques y sets de juego para acompañar cada etapa.",
@@ -89,6 +97,7 @@ export const products: Product[] = [
 
   {
     id: "silla-alta",
+    category: "accesorios",
     name: "Silla alta para bebé",
     description:
       "Silla para comer con bandeja desmontable, cinturón y fácil de limpiar.",
@@ -102,6 +111,7 @@ export const products: Product[] = [
 
   {
     id: "juegos-de-cuna",
+    category: "accesorios",
     name: "Juegos de cuna",
     description:
       "Sets de 5 piezas con edredón, sábanas y cojines decorativos para la habitación.",
@@ -115,6 +125,7 @@ export const products: Product[] = [
   
   {
     id: "andadores",
+    category: "accesorios",
     name: "Andadores",
     description:
       "Andadores con charola de juego y altura ajustable para los primeros pasos.",
@@ -128,6 +139,7 @@ export const products: Product[] = [
   
   {
     id: "montables",
+    category: "juguetes",
     name: "Montables para bebé",
     description:
       "Motos, scooter y correpasillos resistentes para juego activo y seguro.",

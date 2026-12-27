@@ -1,5 +1,5 @@
 // src/sections/Features.tsx
-import { Heart, Leaf, Shirt, Sparkles } from "lucide-react";
+import { Heart, Leaf, Shirt } from "lucide-react";
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
 import Feature from "../components/common/Feature";
@@ -13,7 +13,7 @@ export default function Features() {
         bg-gradient-to-b from-white via-white to-brand-50
       "
     >
-      {/* AI glow background — same theme as Hero, Catalogo, Contacto, Visitanos */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
@@ -28,12 +28,7 @@ export default function Features() {
       <Container>
         <div className="relative z-10">
           <SectionTitle
-            kicker={
-              <span className="inline-flex items-center gap-2">
-                Confianza
-                <Sparkles className="h-4 w-4 text-sky-400 animate-pulse" />
-              </span>
-            }
+            kicker="Confianza"
             title="Pequeños detalles que hacen la diferencia"
             subtitle="Seleccionamos con cariño cada prenda y juguete para ofrecer seguridad, comodidad y estilo."
             centered

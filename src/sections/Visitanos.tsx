@@ -1,5 +1,5 @@
 // src/sections/Visitanos.tsx
-import { Clock, MapPin, Info, Map, Earth, Sparkles } from "lucide-react";
+import { Clock, MapPin, Info, Map, Earth } from "lucide-react";
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
 import Storefront from "../assets/fachada-elbaul.webp";
@@ -20,7 +20,7 @@ export default function Visitanos() {
         bg-gradient-to-b from-white via-white to-brand-50 overflow-hidden
       "
     >
-      {/* AI glow background — same theme as Hero/Catálogo/Features */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
@@ -36,12 +36,7 @@ export default function Visitanos() {
         {/* content above animated background */}
         <div className="relative z-10">
           <SectionTitle
-            kicker={
-              <span className="inline-flex items-center gap-2">
-                Visítanos
-                <Sparkles className="h-4 w-4 text-sky-400 animate-pulse" />
-              </span>
-            }
+            kicker="Visítanos"
             title="Nuestro rincón para peques y familias"
             subtitle="Pasa a conocernos, tocar las telas y descubrir nuevas ideas para tu bebé."
             centered

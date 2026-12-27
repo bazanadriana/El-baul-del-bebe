@@ -1,23 +1,27 @@
 // src/sections/Catalogo.tsx
-import { Gift, Leaf, Shirt, Baby, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Baby, Gift, Shirt, ShoppingBag, type LucideIcon } from "lucide-react";
+import clsx from "clsx";
 import Container from "../components/layout/Container";
 import SectionTitle from "../components/common/SectionTitle";
 import Badge from "../components/common/Badge";
-import { products } from "../data/products";
+import { products, type Category } from "../data/products";
 import Carousel from "../components/common/Carousel";
-import PhotoActions from "../components/PhotoActions";
+import WhatsAppButton from "../components/WhatsAppButton";
+
+type Filter = "todo" | Category;
+
+const filters: { key: Filter; label: string; Icon: LucideIcon }[] = [
+  { key: "todo", label: "Todo para tu bebé", Icon: Baby },
+  { key: "ropa", label: "Ropa", Icon: Shirt },
+  { key: "juguetes", label: "Juguetes", Icon: Gift },
+  { key: "accesorios", label: "Accesorios", Icon: ShoppingBag },
+];
 
 export default function Catalogo() {
-  const categories = [
-    { key: "Ropa", label: "Ropa", icon: <Shirt className="h-5 w-5 text-brand-600" /> },
-    { key: "Juguetes", label: "Juguetes", icon: <Gift className="h-5 w-5 text-brand-600" /> },
-    { key: "Accesorios", label: "Accesorios", icon: <Leaf className="h-5 w-5 text-brand-600" /> },
-    {
-      key: "Todo para tu bebé",
-      label: "Todo para tu bebé",
-      icon: <Baby className="h-5 w-5 text-brand-600" />,
-    },
-  ];
+  const [filter, setFilter] = useState<Filter>("todo");
+  const visible =
+    filter === "todo" ? products : products.filter((p) => p.category === filter);
 
   const toAbs = (u?: string) => {
     if (!u) return "";
@@ -39,7 +43,7 @@ export default function Catalogo() {
         bg-gradient-to-b from-white via-white to-brand-50 overflow-hidden
       "
     >
-      {/* AI glow background layers – same as Hero */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
@@ -55,36 +59,50 @@ export default function Catalogo() {
         {/* lift content above background animations */}
         <div className="relative z-10">
           <SectionTitle
-            kicker={
-              <span className="inline-flex items-center gap-2">
-                Catálogo
-                <Sparkles className="h-4 w-4 text-sky-400 animate-pulse" />
-              </span>
-            }
+            kicker="Catálogo"
             title="Ropa, juguetes y accesorios"
             subtitle="Mira algunas de nuestras piezas favoritas. Escríbenos para conocer disponibilidad y tallas."
           />
 
-          {/* Category chips */}
-          <div className="mb-8 flex flex-wrap items-center gap-3">
-            {categories.map((c) => (
-              <span
-                key={c.key}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold
-                           bg-gradient-to-r from-sky-50 via-brand-50 to-emerald-50
-                           text-brand-700 ring-1 ring-inset ring-brand-200
-                           hover:shadow-[0_0_12px_rgba(59,130,246,0.3)] hover:bg-white transition"
-              >
-                {c.icon}
-                {c.label}
-              </span>
-            ))}
+          {/* Category filters */}
+          <div
+            role="group"
+            aria-label="Filtrar catálogo"
+            className="mb-8 flex flex-wrap items-center gap-3"
+          >
+            {filters.map(({ key, label, Icon }) => {
+              const active = filter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setFilter(key)}
+                  className={clsx(
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold",
+                    "ring-1 ring-inset transition-colors",
+                    "focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-400",
+                    active
+                      ? "bg-brand-700 text-white ring-brand-700"
+                      : "bg-white text-brand-700 ring-brand-200 hover:bg-brand-50"
+                  )}
+                >
+                  <Icon className="h-5 w-5" aria-hidden />
+                  {label}
+                </button>
+              );
+            })}
           </div>
+          <p className="sr-only" role="status">
+            {visible.length === 1
+              ? "1 categoría de productos"
+              : `${visible.length} categorías de productos`}
+          </p>
 
           <div className="relative">
             {/* Product grid */}
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((product) => {
+              {visible.map((product) => {
                 const imgs = (product.images ?? []).map((im) => ({
                   src: toAbs(im.src),
                   alt: im.alt ?? product.name,
@@ -97,10 +115,10 @@ export default function Catalogo() {
                     className="
                       relative rounded-3xl border border-brand-100/70 bg-white/80 p-4 shadow-lg
                       hover:shadow-[0_0_25px_rgba(14,165,233,0.3)] transition-all
-                      group
+                      group flex flex-col
                     "
                   >
-                    {/* animated AI border – always visible (stronger on hover) */}
+                    {/* soft border */}
                     <div
                       className="
                         pointer-events-none absolute -inset-[2px] -z-10 rounded-3xl
@@ -126,38 +144,21 @@ export default function Catalogo() {
                     )}
 
                     {/* Body */}
-                    <div className="flex items-start gap-4">
-                      <div className="w-full">
-                        <h3 className="text-lg font-semibold text-stone-900">
-                          {product.name}
-                        </h3>
-                        <p className="mt-1 text-sm text-stone-600">
-                          {product.description}
-                        </p>
+                    <h3 className="text-lg font-semibold text-stone-900">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-stone-600">
+                      {product.description}
+                    </p>
 
-                        {product.badge && (
-                          <div className="mt-2">
-                            <Badge>{product.badge}</Badge>
-                          </div>
-                        )}
-
-                        <div className="mt-4">
-                          <a
-                            href="#contacto"
-                            className="text-sm font-semibold text-brand-700 underline-offset-4 hover:underline"
-                          >
-                            Pide información
-                          </a>
-                        </div>
-
-                        {/* WhatsApp only */}
-                        {hasImages && (
-                          <PhotoActions
-                            caption={product.name}
-                            whatsappNumber="524432189261"
-                          />
-                        )}
+                    {product.badge && (
+                      <div className="mt-3">
+                        <Badge>{product.badge}</Badge>
                       </div>
+                    )}
+
+                    <div className="mt-auto pt-5">
+                      <WhatsAppButton product={product.name} />
                     </div>
                   </article>
                 );

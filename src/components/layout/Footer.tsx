@@ -25,7 +25,7 @@ export default function Footer() {
         "
       />
 
-      {/* AI conic glow background */}
+      {/* soft glow */}
       <div
         aria-hidden
         className="
