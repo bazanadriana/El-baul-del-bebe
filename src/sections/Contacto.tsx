@@ -16,12 +16,12 @@ type Tile = {
 };
 
 const tiles: Tile[] = [
-  { title: "WhatsApp", href: "https://wa.me/524432189261", kind: "whatsapp" },
   {
     title: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61577331974588",
     kind: "facebook",
   },
+  { title: "WhatsApp", href: "https://wa.me/524432189261", kind: "whatsapp" },
   // Hidden until it has a link: add the profile URL to href to show it
   { title: "Instagram", href: undefined, kind: "instagram" },
   { title: "Correo", href: "mailto:maryang050422@outlook.com", kind: "email" },
@@ -69,7 +69,7 @@ function TileLink({ t, href }: { t: Tile; href: string }) {
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="group relative grid place-items-center gap-2"
+      className="group relative grid w-20 place-items-center gap-2"
     >
       {Inner}
       <span className="text-sm font-semibold text-stone-700 group-hover:text-brand-700">
